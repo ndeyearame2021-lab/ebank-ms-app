@@ -3,7 +3,6 @@ package org.example.customerservice.service;
 import org.example.customerservice.entities.Customer;
 import org.example.customerservice.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
-import lombok.Setter;
 
 import java.util.List;
 

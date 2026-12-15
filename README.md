@@ -11,3 +11,15 @@
 ![img_1.png](img_1.png)
 8. création d'un nouveau module:ebank-service
 9. création bankaccount 
+10. création de l'interface BankAccountRepository
+12. création de la classe EbankService avec ses méthodes
+13. création du contrôleur EbankRestController
+14. création de EbankServiceApplication avec l'insertion des comptes
+15. configuration des fichiers application.properties
+16. test GET and POSThttp://localhost:8057/swagger-ui.html 
+![img_2.png](img_2.png)
+![img_3.png](img_3.png)
+17. création du module gateway-service
+18. configuration du routage statique dans application.yml (port 9999, routes /customers/** et /accounts/**)
+19. équivalent en application.properties
+20. test via la gateway : http://localhost:9999/customers et http://localhost:9999/accounts

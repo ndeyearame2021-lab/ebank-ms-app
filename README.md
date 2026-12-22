@@ -16,10 +16,13 @@
 13. création du contrôleur EbankRestController
 14. création de EbankServiceApplication avec l'insertion des comptes
 15. configuration des fichiers application.properties
-16. test GET and POSThttp://localhost:8057/swagger-ui.html 
+16. test GET and POST http://localhost:8057/swagger-ui.html 
 ![img_2.png](img_2.png)
 ![img_3.png](img_3.png)
 17. création du module gateway-service
 18. configuration du routage statique dans application.yml (port 9999, routes /customers/** et /accounts/**)
 19. équivalent en application.properties
 20. test via la gateway : http://localhost:9999/customers et http://localhost:9999/accounts
+![img_4.png](img_4.png)
+21. accès a la plateforme eureka 
+![img_5.png](img_5.png)

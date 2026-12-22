@@ -25,6 +25,8 @@ public class CustomerService {
     }
 
     public Customer saveCustomer(Customer customer) {
+        // L'ID est généré par la base : on ignore celui envoyé par le client (Swagger met 0 par défaut)
+        customer.setId(null);
         return customerRepository.save(customer);
     }
 }

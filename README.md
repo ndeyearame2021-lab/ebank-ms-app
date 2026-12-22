@@ -26,3 +26,8 @@
 ![img_4.png](img_4.png)
 21. accès a la plateforme eureka 
 ![img_5.png](img_5.png)
+22. contact d'un service via le gateway et recupération customer avec id 
+![img_6.png](img_6.png)
+23. test avec tous les services joignables et avec un service injoignable
+![img_7.png](img_7.png)
+![img_8.png](img_8.png)

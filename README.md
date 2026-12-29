@@ -36,3 +36,29 @@
 ![img_10.png](img_10.png)
 25. instauration de la mémoire 
 ![img_11.png](img_11.png)
+26. séparation de l'agent et du contrôleur : la classe EbankAIAgent communique avec le LLM (Gemini), le contrôleur ne fait que recevoir la requête. La capture montre que le chatbot répond toujours à « Bonjour » après cette séparation
+![img_12.png](img_12.png)
+27. exposition de customer-service en serveur MCP (annotations @McpTool et @McpToolParam, protocole STREAMABLE) et connexion du chatbot en client MCP. La capture montre le chatbot qui appelle le tool getAllCustomers et affiche les vrais clients de la base
+![img_13.png](img_13.png)
+28. ajout d'un client en langage naturel. La capture montre le chatbot qui appelle le tool saveCustomer : le client Awa est créé avec l'ID 4
+![img_14.png](img_14.png)
+29. recherche d'un client par son ID. La capture montre le chatbot qui retrouve le nom du client numéro 3
+![img_15.png](img_15.png)
+30. ajout d'un prompt système pour limiter le chatbot aux clients et aux comptes bancaires. La capture montre qu'il refuse de répondre à « Je veux manger », une question hors sujet
+![img_16.png](img_16.png)
+31. exposition de ebank-service en serveur MCP. La capture montre la liste des comptes bancaires obtenue avec le tool getAllBankAccounts
+![img_17.png](img_17.png)
+32. filtrage et mise en forme par le chatbot. La capture montre uniquement les comptes du client numéro 1, sous forme de tableau
+![img_18.png](img_18.png)
+33. ajout d'un compte bancaire en langage naturel. La capture montre la création d'un compte SAVING_ACCOUNT de 4000 pour le client numéro 2
+![img_19.png](img_19.png)
+34. vérification directe dans ebank-service : http://localhost:8057/accounts. La capture montre que le compte de 4000 ajouté par le chatbot est bien enregistré (dernier élément de la liste)
+![img_20.png](img_20.png)
+35. accès au chatbot à travers la gateway, avec une réponse en texte simple (produces = TEXT_PLAIN) : http://localhost:9999/EBANK-BOT/chat?query=liste des comptes bancaires. La capture montre la liste des comptes, avec le nouveau compte
+![img_21.png](img_21.png)
+36. liste des clients à travers la gateway : http://localhost:9999/EBANK-BOT/chat?query=liste des clients. La capture montre les 4 clients, y compris Awa ajoutée par le chatbot
+![img_22.png](img_22.png)
+37. connexion du chatbot à Discord (classe DiscordBot, token dans secrets.properties). La capture montre le bot ajouté à mon serveur Discord, qui répond à « liste des clients » avec les clients de la base
+![img_23.png](img_23.png)
+38. connexion du chatbot à Telegram (classe TelegramBot, bot créé avec BotFather). La capture montre la même question posée au bot Telegram. Il n'y a plus que 3 clients, car la base en mémoire est recréée à chaque redémarrage : Awa, ajoutée à l'étape 28, n'y est plus
+![img_24.png](img_24.png)

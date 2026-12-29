@@ -4,6 +4,8 @@ import org.example.ebankservice.entities.BankAccount;
 import org.example.ebankservice.feign.CustomerRestClient;
 import org.example.ebankservice.model.Customer;
 import org.example.ebankservice.repository.BankAccountRepository;
+import org.springframework.ai.mcp.annotation.McpTool;
+import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -21,11 +23,14 @@ public class EbankService {
         this.customerRestClient = customerRestClient;
     }
 
+    @McpTool(description = "Get all bank accounts")
     public List<BankAccount> getAllBankAccounts() {
         return accountRepository.findAll();
     }
 
-    public BankAccount getBankAccountById(String id) {
+    @McpTool(description = "Get a bank account by its ID")
+    public BankAccount getBankAccountById(
+            @McpToolParam(description = "The bank account ID") String id) {
         BankAccount bankAccount = accountRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Account not found"));
          bankAccount.setCustomer(
@@ -33,7 +38,9 @@ public class EbankService {
          return bankAccount;
     }
 
-    public BankAccount save(BankAccount bankAccount) {
+    @McpTool(description = "Save a new bank account")
+    public BankAccount save(
+            @McpToolParam(description = "The bank account to save, with its balance, type (CURRENT_ACCOUNT or SAVING_ACCOUNT) and customerId. The id and createdAt are generated, do not ask for them") BankAccount bankAccount) {
         try{
             Customer customer = customerRestClient.getCustomerById(bankAccount.getCustomerId());
             bankAccount.setId(UUID.randomUUID().toString());
@@ -43,4 +50,4 @@ public class EbankService {
             throw new RuntimeException(e.getMessage());
         }
     }
-}
+}

@@ -62,3 +62,14 @@
 ![img_23.png](img_23.png)
 38. connexion du chatbot à Telegram (classe TelegramBot, bot créé avec BotFather). La capture montre la même question posée au bot Telegram. Il n'y a plus que 3 clients, car la base en mémoire est recréée à chaque redémarrage : Awa, ajoutée à l'étape 28, n'y est plus
 ![img_24.png](img_24.png)
+39. création du front end angular-front (Angular 21, Bootstrap). Pour le lancer : npm install puis npm start dans le dossier angular-front, et ouvrir http://localhost:4200. J'ai aussi autorisé le CORS dans la gateway pour que l'application Angular puisse l'appeler
+40. page Comptes : la capture montre la liste des comptes, récupérée dans ebank-service à travers la gateway
+![img_25.png](img_25.png)
+41. formulaire d'ajout d'un compte avec Signal Forms (nouveauté d'Angular 21). La capture montre la validation : le solde de 500 est refusé car le minimum est 1000, et le bouton Enregistrer est désactivé
+![img_26.png](img_26.png)
+42. page Clients : la capture montre la liste des clients, récupérée dans customer-service à travers la gateway
+![img_27.png](img_27.png)
+43. page Chatbot : la réponse arrive en streaming (nouvel endpoint /chatStream dans ebank-bot) et le markdown est mis en forme avec ngx-markdown. La capture montre les comptes du client 1 sous forme de tableau
+![img_28.png](img_28.png)
+44. ajout d'un compte depuis la page Chatbot. La capture montre le compte CURRENT_ACCOUNT de 3400 créé pour le client 1
+![img_29.png](img_29.png)

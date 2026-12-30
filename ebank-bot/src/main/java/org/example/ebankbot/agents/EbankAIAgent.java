@@ -6,6 +6,7 @@ import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 @Service
 public class EbankAIAgent {
@@ -35,5 +36,15 @@ public class EbankAIAgent {
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
                 .call()
                 .content();
+    }
+
+    // Même chose en streaming : la réponse arrive morceau par morceau
+    public Flux<String> chatStream(Prompt prompt) {
+        return chatClient.prompt(prompt)
+                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "default"))
+                .stream()
+                .content()
+                // Sinon, après un appel de tool, tous les morceaux arrivent d'un coup à la fin
+                .onBackpressureBuffer();
     }
 }

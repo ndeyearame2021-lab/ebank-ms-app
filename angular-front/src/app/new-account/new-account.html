@@ -1,0 +1,38 @@
+<h1 class="h3">Ajouter un compte</h1>
+
+<form class="col-md-5" (submit)="save($event)">
+  <div class="mb-3">
+    <label class="form-label" for="balance">Solde</label>
+    <input id="balance" type="number" class="form-control" [formField]="accountForm.balance" />
+    @if (accountForm.balance().touched()) {
+      @for (error of accountForm.balance().errors(); track error.kind) {
+        <div class="text-danger">{{ error.message }}</div>
+      }
+    }
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="type">Type</label>
+    <select id="type" class="form-select" [formField]="accountForm.type">
+      <option value="CURRENT_ACCOUNT">Compte courant</option>
+      <option value="SAVING_ACCOUNT">Compte épargne</option>
+    </select>
+    @if (accountForm.type().touched()) {
+      @for (error of accountForm.type().errors(); track error.kind) {
+        <div class="text-danger">{{ error.message }}</div>
+      }
+    }
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="customerId">ID du client</label>
+    <input id="customerId" type="number" class="form-control" [formField]="accountForm.customerId" />
+    @if (accountForm.customerId().touched()) {
+      @for (error of accountForm.customerId().errors(); track error.kind) {
+        <div class="text-danger">{{ error.message }}</div>
+      }
+    }
+  </div>
+  <button type="submit" class="btn btn-primary" [disabled]="accountForm().invalid()">Enregistrer</button>
+  @if (errorMessage()) {
+    <div class="alert alert-danger mt-3">{{ errorMessage() }}</div>
+  }
+</form>

@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/accounts"><i class="bi bi-bank"></i> E-Bank</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comptes</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/accounts">Liste des comptes</a></li>
+            <li><a class="dropdown-item" routerLink="/new-account">Ajouter un compte</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/customers" routerLinkActive="active">Clients</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/bot" routerLinkActive="active">Chatbot</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container-fluid mt-3">
+  <router-outlet />
+</main>

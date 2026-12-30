@@ -1,0 +1,32 @@
+<h1 class="h3">Liste des clients</h1>
+
+@if (loadingService.isLoading()) {
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+}
+
+@if (customers$ | async; as state) {
+  @if (state.status === RequestStatus.ERROR) {
+    <div class="alert alert-danger">{{ state.errorMessage }}</div>
+  } @else {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of state.customers; track customer.id) {
+          <tr>
+            <td>{{ customer.id }}</td>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.email }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}

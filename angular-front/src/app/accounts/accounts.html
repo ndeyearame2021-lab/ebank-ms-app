@@ -1,0 +1,36 @@
+<h1 class="h3">Liste des comptes</h1>
+
+@if (loadingService.isLoading()) {
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+}
+
+@if (accounts$ | async; as state) {
+  @if (state.status === RequestStatus.ERROR) {
+    <div class="alert alert-danger">{{ state.errorMessage }}</div>
+  } @else {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Solde</th>
+          <th>Date de création</th>
+          <th>Type</th>
+          <th>Client</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (account of state.accounts; track account.id) {
+          <tr>
+            <td>{{ account.id }}</td>
+            <td>{{ account.balance | number: '1.2-2' }}</td>
+            <td>{{ account.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ account.type }}</td>
+            <td>{{ account.customerId }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}

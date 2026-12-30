@@ -1,0 +1,35 @@
+<h1 class="h3">Chatbot E-Bank</h1>
+
+<div class="card">
+  <div class="card-body">
+    <form class="d-flex gap-2" (ngSubmit)="askAgentStream()">
+      <input
+        type="text"
+        class="form-control"
+        name="query"
+        placeholder="Pose ta question sur les clients ou les comptes"
+        [(ngModel)]="query"
+      />
+      <button type="submit" class="btn btn-primary" aria-label="Envoyer" [disabled]="loadingService.isLoading()">
+        <i class="bi bi-search"></i>
+      </button>
+      @if (loadingService.isLoading()) {
+        <div class="spinner-border text-primary flex-shrink-0" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      }
+    </form>
+  </div>
+</div>
+
+@if (response$ | async; as response) {
+  @if (response.type === 'RESPONSE') {
+    <div class="card mt-3">
+      <div class="card-body">
+        <markdown [data]="response.content" />
+      </div>
+    </div>
+  } @else if (response.type === 'ERROR') {
+    <div class="alert alert-danger mt-3">{{ response.content }}</div>
+  }
+}
